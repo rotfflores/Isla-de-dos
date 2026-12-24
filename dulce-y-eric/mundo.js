@@ -242,7 +242,7 @@ function crearMundo() {
   pon(O.cobertizoPesca(), 316, 1558, { bloque: [272, 1518, 94, 42], calidez: .6 });
   pon(O.barrilFarol(), 146, 1568, { bloque: [128, 1554, 36, 16], sombra: [19, 5] }); luces.push({ x: 141, y: 1540, r: 46, i: 1 });
   pon(O.salvavidas(), 252, 1612, { bloque: [232, 1598, 40, 16], sombra: [24, 5] });
-  pon(O.cangrejo(), 324, 1622); pon(O.concha(), 296, 1608);
+  pon(O.cangrejo(), 324, 1622);
   for (const [x, y] of [[162, 1650], [217, 1650], [162, 1698], [217, 1698]]) pon(O.posteMuelle(32), x, y);
   pon(O.piedra(34, 2), 96, 1604, { bloque: [80, 1594, 32, 10] }); pon(O.piedra(24, 4), 390, 1586, { bloque: [378, 1578, 24, 8] });
   pon(O.piedra(20, 6), 118, 1612);

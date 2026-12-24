@@ -11,15 +11,15 @@ const el = { pelo: CL.pelo || "#34221e", corte: CL.corte, corto: true, lentes: C
 const juegaEl = H.juega === "el", yo = juegaEl ? el : ella, otro = juegaEl ? ella : el, miNombre = (juegaEl ? CL : CE).nombre || "Tú";
 const guardianes = [
   { nombre: "Don Beto, el pescador", x: 232, y: 1564, bandera: [304, 1602], lugar: "el muelle", o: { piel: "#e8a078", pelo: "#ece8e0", corto: true, sombrero: "#e8b858", cinta: "#a8703a", bigoteBlanco: true, camisa: "#f4f0e8", rayas: "#3a62b0", inferior: "short", ropa: "#c8a878", tirantes: "#8a2c20", panoleta: "#c8323c", botas: "#a8643c", farol: "der" },
-    antes: ["¡Buenas tardes! Soy Don Beto. Alguien me pidió que cuidara un recuerdo para ti.", "Cinco faroles, cinco recuerdos. Cuando los junten todos, el faro te mostrará el camino."], despues: "Sube por el camino hasta la plaza. ¡Y salúdame a Doña Lupita!" },
+    despues: "Sube por el camino hasta la plaza. ¡Y salúdame a Doña Lupita!" },
   { nombre: "Doña Lupita, la panadera", x: 250, y: 1268, bandera: [262, 1252], lugar: "la plaza", o: { piel: "#c8845a", pelo: "#b8b0b0", panuelo: "#f8f4ee", inferior: "falda", ropa: "#e8a430", delantal: true, botas: "#7a3a20", farol: "izq", fem: true },
-    antes: ["¡Ay, qué gusto verte! Huele a pan recién hecho, ¿verdad?", "Me dejaron algo para ti. Lo guardé junto al horno para que siguiera calientito."], despues: "Chuy anda en el huerto, hacia el oeste." },
+    despues: "Chuy anda en el huerto, hacia el oeste." },
   { nombre: "Chuy, el jardinero", x: 96, y: 1122, bandera: [116, 1114], lugar: "el huerto", o: { piel: "#a8683f", pelo: "#2a1a14", corto: true, camisa: "#6a7a3a", inferior: "overol", ropa: "#8a4a28", botas: "#2a3a2a", guantes: true, farol: "der" },
-    antes: ["Las mejores cosas crecen despacio y con cuidado. Como los tomates... y como ustedes dos.", "Toma, este recuerdo ya está maduro."], despues: "Nina está junto a la laguna, al noreste." },
+    despues: "Nina está junto a la laguna, al noreste." },
   { nombre: "Nina, la soñadora", x: 342, y: 976, bandera: [320, 972], lugar: "la laguna", o: { piel: "#f4b890", pelo: "#c8481e", corto: true, trenzas: true, sombrero: "#e0a848", cinta: "#c8242c", impermeable: "#f4b820", inferior: "short", ropa: "#2a6a78", botas: "#c8242c", pecas: true, ojos: "#3a6a3a", farol: "izq", fem: true },
-    antes: ["¡Shh! Las luciérnagas me estaban contando un secreto.", "Dicen que hay alguien que sonríe distinto cuando piensa en ti."], despues: "La Abuela Sol te espera en el jardín de faroles, más arriba." },
+    despues: "La Abuela Sol te espera en el jardín de faroles, más arriba." },
   { nombre: "Abuela Sol", x: 300, y: 712, bandera: [258, 746], lugar: "el jardín de faroles", o: { piel: "#f2b894", pelo: "#dcdce8", corto: true, trenza: true, camisa: "#2a3a6a", sueter: true, chal: "#a8323c", inferior: "falda", ropa: "#2a6a5a", botas: "#7a3a20", ojos: "#3a5aa8", farol: "izq", fem: true },
-    antes: [`Te estaba esperando, ${juegaEl ? "mi niño" : "mi niña"}. Este es el último farol.`, "Cuando lo recibas, no tengas prisa. El mirador sabe esperar."], despues: "Mira hacia el faro..." }
+    despues: "Mira hacia el faro..." }
 ];
 
 // ---------- mundo ----------
@@ -55,7 +55,7 @@ let pareja = null, abrazo = null, burbuja = null, sentados = false, lucesMirador
 let fijo = null, auto = null, verMapa = false, fundidoA = 0;
 const cam = { x: 0, y: 0 };
 let VW = 192, VH = 360;
-const guardar = fin => { try { localStorage.setItem(KEY, JSON.stringify({ flags: Math.min(flags, 5), fin: fin || flags > 5, x: J.x, y: J.y })); } catch {} };
+const guardar = fin => { try { localStorage.setItem(KEY, JSON.stringify({ flags: Math.min(flags, 5), fin: fin || flags > 5, x: J.x, y: J.y, tarea })); } catch {} };
 const cargar = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
@@ -111,6 +111,7 @@ function portada() {
     iniciarAudio(); ui.textContent = ""; fijo = null; pareja = null; J.visible = true;
     if (continuar) {
       flags = Math.min(s.flags, 5); J.x = s.x; J.y = s.y; noche = flags * .06; faroOn = flags >= 5;
+      tarea = s.tarea && s.tarea.i === flags ? s.tarea : null;
       if (s.fin) return finalizar();
       if (flags === 5) pareja = { x: 214, y: 310, dir: "arriba" };
       saltarCamara(); return cerrar();
@@ -118,12 +119,12 @@ function portada() {
     reiniciar(false); saltarCamara(); fundido();
     dialogo(miNombre, ["Qué atardecer tan bonito... ¿Cómo llegué a esta isla?", "Hay una nota en mi bolsillo: «Junta los cinco recuerdos y sube al mirador. Te espero.»", "El pescador del muelle parece estar esperando a alguien."], cerrar, yo);
   };
-  if (s && (s.flags || s.fin)) hijos.push(boton("Continuar", () => empezar(true)), boton("Empezar de nuevo", () => empezar(false), "btn n"));
+  if (s && (s.flags || s.fin || s.tarea)) hijos.push(boton("Continuar", () => empezar(true)), boton("Empezar de nuevo", () => empezar(false), "btn n"));
   else hijos.push(boton("Comenzar", () => empezar(false)));
   panel(hijos, "velo portada");
 }
 function reiniciar(conPortada = true) {
-  escena++; flags = 0; noche = 0; lucesMirador = 0; faroOn = false; abrazo = burbuja = pareja = fijo = auto = null; sentados = false; luzPropia = false; verMapa = false;
+  escena++; flags = 0; noche = 0; lucesMirador = 0; faroOn = false; abrazo = burbuja = pareja = fijo = auto = tarea = null; chispas.length = 0; sentados = false; luzPropia = false; verMapa = false;
   J = { ...INICIO, dir: "arriba", paso: 0, visible: true };
   try { localStorage.removeItem(KEY); } catch {}
   if (conPortada) { noche = 0; portada(); saltarCamara(); }
@@ -132,10 +133,14 @@ function hablar(i) {
   const n = guardianes[i]; J.paso = 0;
   if (i < flags) return dialogo(n.nombre, ["Ese recuerdo ya es tuyo. ¿Quieres verlo otra vez?"], () => recuerdo(i, cerrar, "Cerrar"), n.o);
   if (i > flags) return dialogo(n.nombre, ["Todavía no es mi turno. " + ("Primero ve a " + guardianes[flags].lugar + ".").replace("a el ", "al ")], cerrar, n.o);
-  dialogo(n.nombre, n.antes, () => recuerdo(i, () => {
-    flags++; jingle(); guardar();
+  hablarTarea(i);
+}
+function entregar(i) {
+  const n = guardianes[i];
+  recuerdo(i, () => {
+    flags++; tarea = null; jingle(); guardar();
     dialogo(n.nombre, [n.despues], () => { if (flags === 5) encenderFaro(); else cerrar(); }, n.o);
-  }), n.o);
+  });
 }
 async function encenderFaro() {
   const id = ++escena;
@@ -217,7 +222,7 @@ function menu() {
 function refrescar() {
   hud.hidden = !(fase === "jugar" || fase === "libre");
   $("num").textContent = Math.min(flags, 5) + " de 5";
-  $("meta").textContent = flags < 5 ? ("Ve a " + guardianes[flags].lugar).replace("a el ", "al ") : flags === 5 ? "Sube al mirador" : "";
+  $("meta").textContent = flags < 5 ? textoTarea() || ("Ve a " + guardianes[flags].lugar).replace("a el ", "al ") : flags === 5 ? "Sube al mirador" : "";
 }
 
 // ---------- controles ----------
@@ -256,6 +261,7 @@ const cercano = () => guardianes.findIndex(n => Math.hypot(n.x - J.x, (n.y - J.y
 const cercaBanca = () => flags > 5 && Math.hypot(J.x - 262, J.y - 320) < 34;
 function actuar() {
   if (verMapa) { verMapa = false; return; }
+  const f = farolCerca(); if (f >= 0) return encender(f);
   const i = cercano(); if (i >= 0) return hablar(i);
   if (cercaBanca()) finalizar();
 }
@@ -264,13 +270,14 @@ function actuar() {
 function libre(x, y) {
   for (const [dx, dy] of [[-6, 0], [6, 0], [0, 0], [-6, -3], [6, -3]]) if (!libreMapa[Math.round(y + dy) * MW + Math.round(x + dx)]) return false;
   if (flags < 5 && y > 432 && y < 500) return false;
+  if (chocaFarol(x, y) && !chocaFarol(J.x, J.y)) return false;
   return !guardianes.some(n => Math.abs(n.x - x) < 14 && y - n.y > -7 && y - n.y < 20);   // sin taparle la cara
 }
 let accionActual = "";
 function actualizar(dt) {
   if (fase === "jugar" || fase === "dialogo" || (fase === "panel" && flags < 6)) noche += (flags * .06 - noche) * Math.min(1, dt);
-  const acc = cercano() >= 0 ? "hablar" : cercaBanca() ? "banca" : "";
-  if (acc !== accionActual) { accionActual = acc; fondo("bAcc", UI.accion[acc]); $("bAcc").classList.toggle("listo", !!acc); }
+  const acc = farolCerca() >= 0 ? "farol" : cercano() >= 0 ? "hablar" : cercaBanca() ? "banca" : "";
+  if (acc !== accionActual) { accionActual = acc; fondo("bAcc", acc === "farol" ? UI.farol[1] : UI.accion[acc]); $("bAcc").classList.toggle("listo", !!acc); }
   if (auto) {
     const dx = auto.x - J.x, dy = auto.y - J.y, d = Math.hypot(dx, dy), v = 52 * dt;
     if (d <= v) { J.x = auto.x; J.y = auto.y; J.paso = 0; const r = auto.r; auto = null; r(); }
@@ -278,6 +285,7 @@ function actualizar(dt) {
     return;
   }
   if (fase !== "jugar" && fase !== "libre") { J.paso = 0; return; }
+  actualizarActividad();
   let x = joy.x + ((teclas.arrowright || teclas.d) ? 1 : 0) - ((teclas.arrowleft || teclas.a) ? 1 : 0);
   let y = joy.y + ((teclas.arrowdown || teclas.s) ? 1 : 0) - ((teclas.arrowup || teclas.w) ? 1 : 0);
   const m = Math.hypot(x, y);
@@ -370,7 +378,7 @@ function dibujar() {
   for (const c of mundo.cosas) if (!(sentados && c.id === "banca")) mete(c.plano ? c.y - 80 : c.y, () => poner(c.s, c.x, c.y, c.calidez));
   guardianes.forEach((n, i) => {
     mete(n.bandera[1], () => { poner(banderas[(cuadro + i) % 4], n.bandera[0], n.bandera[1]); if (i < flags && Math.sin(t * 5 + i) > 0) { R(g, "#fff4a0", n.bandera[0] - 5, n.bandera[1] - 66, 11, 1); R(g, "#fff4a0", n.bandera[0], n.bandera[1] - 71, 1, 11); } });
-    mete(n.y, () => { poner(sprite(n.o), n.x, n.y); if (i === flags && fase === "jugar") poner(burbujas.ojo, n.x, n.y - 72 + Math.sin(t * 4) * 2); });
+    mete(n.y, () => { poner(sprite(n.o), n.x, n.y); if (i === flags && fase === "jugar" && (!actividad() || completa() || actividad().tipo === "notas")) poner(burbujas.ojo, n.x, n.y - 72 + Math.sin(t * 4) * 2); });
   });
   mete(428, () => poner(letreros[+(flags >= 5)][cuadro], 170, 428));
   mete(304, () => { const b = Math.round(Math.sin(t * 1.8) * 2); L(g, "#4a1c28", 302, 264, 306 + b, 232, 1); poner(sGlobo, 306 + b, 236 + Math.sin(t * 2.3) * 2); });
@@ -379,6 +387,7 @@ function dibujar() {
   if (abrazo) mete(abrazo.y, () => poner(sAbrazo, abrazo.x, abrazo.y, lucesMirador * .8));
   if (pareja) mete(pareja.y, () => poner(sprite(otro, pareja.dir), pareja.x, pareja.y, .4));
   if (J.visible) mete(J.y, () => { if (noche > .01 || J.y > 0) { E(g, "rgba(40,8,40,.3)", J.x, J.y - 1, 11, 3.5); } poner(sprite(yo, J.dir, J.paso), J.x, J.y, luzPropia ? .8 : .25); });
+  dibujarActividad(mete);
   lista.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
   if (burbuja) poner(burbuja.s, burbuja.x, burbuja.y + Math.sin(t * 4) * 2);
 
@@ -392,6 +401,7 @@ function dibujar() {
     for (let i = 0; i < 150; i++) { const x = 34 + a() * 410 + Math.sin(t * .6 + i) * 9, y = 420 + a() * 1180 + Math.cos(t * .8 + i) * 7; if (x > ox && x < ox + VW && y > oy && y < oy + VH && Math.sin(t * 2 + i * 1.7) > -.2) { brillo(x, y, 5, .6 * noche); g.globalAlpha = noche; R(g, "#ffe890", x, y, 1, 1); } }
     for (let i = 0; i < 16; i++) { const x = 232 + i * 9 + Math.sin(t * 1.3 + i) * 7, y = 1152 + Math.sin(t * .9 + i * 2) * 16 + i; g.globalAlpha = noche * .8; const al = Math.sin(t * 9 + i) > 0 ? 2 : 1; R(g, "#fff0d8", x - al, y, al, 2); R(g, "#fff0d8", x + 1, y, al, 2); }
   }
+  brillosActividad(brillo);
   g.globalAlpha = 1;
   if (faroOn && oy < 420) {
     const lx = 60, ly = 177, giro = Math.sin(t * .5) * .28;
@@ -405,6 +415,7 @@ function dibujar() {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 
   g.setTransform(1, 0, 0, 1, 0, 0);
+  flechaActividad();
   if (verMapa && !hud.hidden) dibujarMapa();
   if (fundidoA > 0) { g.globalAlpha = fundidoA; g.drawImage(copia, 0, 0, VW, VH); g.globalAlpha = 1; }
 }
@@ -416,6 +427,7 @@ function dibujarMapa() {
   R(g, "#e0a860", ox - 3, oy - 3, MW * s + 6, mapaCompleto.height * s + 6);
   g.imageSmoothingEnabled = true; g.drawImage(mapaCompleto, ox, oy, MW * s, mapaCompleto.height * s); g.imageSmoothingEnabled = false;
   guardianes.forEach((n, i) => { const x = ox + n.x * s, y = oy + (n.y - 80) * s; R(g, "#2a0c08", x - 3, y - 3, 7, 7); R(g, i < flags ? "#ffd25a" : i === flags ? "#ff4050" : "#a89898", x - 2, y - 2, 5, 5); });
+  mapaActividad((mx, my, c) => { const x = ox + mx * s, y = oy + (my - 80) * s; R(g, "#2a0c08", x - 2, y - 2, 5, 5); R(g, c, x - 1, y - 1, 3, 3); });
   if (Math.sin(t * 8) > -.3) { const x = ox + J.x * s, y = oy + (J.y - 80) * s; R(g, "#2a0c08", x - 3, y - 3, 6, 6); R(g, "#ffffff", x - 2, y - 2, 4, 4); }
 }
 

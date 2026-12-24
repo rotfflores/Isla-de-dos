@@ -38,6 +38,11 @@ button{font-family:inherit;cursor:pointer;color:#2a100c;border:0;background:tran
 .btn{display:block;width:100%;margin-top:14px;padding:11px 8px 13px;font-size:27px;line-height:1.1;background:#ee3e56;border:3px solid #2a0a10;box-shadow:inset 0 3px 0 #ff8a94,inset 3px 0 0 #ff6a78,inset 0 -5px 0 #b4223a,inset -3px 0 0 #c82c44}
 .btn.n{background:#ee9a3e;box-shadow:inset 0 3px 0 #ffce86,inset 3px 0 0 #fcb860,inset 0 -5px 0 #bc6a24,inset -3px 0 0 #cc7a2c}
 .btn:active{transform:translateY(2px)}
+.notas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 4px 8px}
+.nota{height:min(84px,11vh);border:3px solid #2a0a10;box-shadow:inset 0 -7px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.4);filter:saturate(.75) brightness(.8);touch-action:manipulation}
+.nota.on{filter:brightness(1.35);transform:scale(1.05);box-shadow:0 0 0 4px #fff9ec,0 0 16px 6px rgba(255,220,120,.9)}
+.nota.pista{animation:pulso .45s infinite alternate;filter:none}
+.panel .estado{text-align:center;margin:4px 0 0;min-height:26px}
 .sobre{width:100px;height:75px;image-rendering:pixelated;margin:6px auto 12px;display:block}
 .carta{display:block;overflow-y:auto;touch-action:pan-y;padding:34px 20px 34px}
 .carta .caja{max-height:none}
