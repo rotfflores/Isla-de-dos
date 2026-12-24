@@ -1,46 +1,47 @@
 // ============================================================
-//  ISLA DE DOS  —  edita SOLO este archivo
+//  NUESTRA HISTORIA  —  edita SOLO este archivo
 //  Abre este archivo con el Bloc de notas, cambia los textos
 //  entre comillas, guarda y recarga la página.
 // ============================================================
 window.HISTORIA = {
   titulo: "Isla de Dos",
-  subtitulo: "Un juego de Dulce para Eric",
+  subtitulo: "Un juego hecho para ti",
 
-  // Quién camina por la isla: "el" o "ella". La otra persona espera en el mirador y firma la carta.
-  juega: "el",
-  ella: { nombre: "Dulce", pelo: "#2a2029", corte: "hombros", lentes: true, camisa: "#e6eefa", flores: "#4a7cc8", ropa: "#4a6a9a", piel: "#eeb08a" },
-  el:   { nombre: "Eric", pelo: "#34221e", corte: "fleco", camisa: "#34323f", ropa: "#4a5878", piel: "#eaa880" },
+  // Quién juega (la persona que recibe el regalo)
+  ella: { nombre: "Mi amor", pelo: "#6b3421", largo: true,  ropa: "#4f6b3a" },
+  // Quién la espera en el mirador (tú)
+  el:   { nombre: "Yo",      pelo: "#3a2218", largo: false, ropa: "#3f5a46" },
 
-  // Los 5 recuerdos, en el orden en que se visitan. "fecha" es la línea chica debajo del título.
+  // Los 5 recuerdos, en el orden en que se visitan.
+  // foto: copia tus fotos a la carpeta "fotos" con estos mismos nombres.
   recuerdos: [
-    { titulo: "Cachetitos inflados", fecha: "Nuestra especialidad",
-      texto: "Me encanta inflar los cachetitos contigo.",
+    { titulo: "El día que nos conocimos", fecha: "Escribe la fecha",
+      texto: "Cuenta aquí cómo se conocieron: dónde estaban, qué pensaste al verla y qué fue lo primero que se dijeron.",
       foto: "fotos/1.jpg" },
-    { titulo: "Ladrona de comida", fecha: "Lo confieso",
-      texto: "Me encanta robarte comida cuando estás distraído.",
+    { titulo: "Nuestra primera cita", fecha: "Escribe la fecha",
+      texto: "Cuenta a dónde fueron, qué comieron, qué salió mal y por qué aun así fue perfecta.",
       foto: "fotos/2.jpg" },
-    { titulo: "Concierto al volante", fecha: "Mi cantante favorito",
-      texto: "Me encanta escucharte cantar mientras manejas.",
+    { titulo: "El primer viaje", fecha: "Escribe la fecha",
+      texto: "Cuenta ese viaje o salida que siempre recuerdan y la anécdota que todavía los hace reír.",
       foto: "fotos/3.jpg" },
-    { titulo: "Todas nuestras citas", fecha: "Tú y yo",
-      texto: "Me encanta pasar tiempo a tu lado, sentirme segura contigo y recordar todas las citas que hemos tenido.",
+    { titulo: "Cuando supe que te amaba", fecha: "Escribe la fecha",
+      texto: "Cuenta el momento exacto en que te diste cuenta. Los detalles pequeños son los que más emocionan.",
       foto: "fotos/4.jpg" },
-    { titulo: "El día de mi carrera", fecha: "Gracias por estar",
-      texto: "Gracias por acompañarme durante todo aquel día de mi carrera, por demostrarme que quieres estar presente en mis momentos importantes.",
+    { titulo: "Lo que viene", fecha: "Siempre",
+      texto: "Cuenta un sueño o un plan que quieras cumplir a su lado.",
       foto: "fotos/5.jpg" }
   ],
 
   // La carta del final. Cada línea entre comillas es un párrafo.
   carta: {
-    para: "Eric",
+    para: "ti",
     parrafos: [
-      "Amor, no te imaginas lo feliz que soy de haberte escogido a ti como mi primer gran amor. A veces me pongo a pensar que ya pasaron dos años y se me hace muy poquito tiempo para todo lo que hemos vivido, para tantos recuerdos que hemos construido y para todas las cosas que todavía me gustaría compartir contigo.",
-      "Me encanta robarte comida cuando estás distraído, inflar los cachetitos contigo y escucharte cantar mientras manejas. Me encanta pasar tiempo a tu lado, sentirme segura contigo y recordar todas las citas que hemos tenido. Gracias por acompañarme durante todo aquel día de mi carrera, por demostrarme que quieres estar presente en mis momentos importantes y por compartir conmigo tanto los días bonitos como aquellos en los que las cosas no salen como esperamos.",
-      "Gracias por ser mi primer amor, por compartir tantas primeras veces conmigo y por aprender a amar a mi lado. No sé cuánto tiempo Dios me permita estar contigo, pero sí sé que me encantaría compartir una vida contigo, conocer el mundo a tu lado, descubrir lugares nuevos, vivir muchísimas aventuras y seguir creando recuerdos juntos.",
-      "Ojalá la vida nos permita seguir eligiéndonos y que dentro de muchos años podamos mirar atrás y recordar todo lo que hemos vivido. No sabes lo feliz que me hace que hayas sido tú con quien compartí esta parte tan bonita de mi vida. Te amo muchísimo."
+      "Mi amor, me cuesta poner en palabras todo lo que siento por ti, así que preferí construirte una isla entera.",
+      "Cada farol que encendiste es un pedacito de nosotros. Gracias por cada risa, cada abrazo y cada día compartido.",
+      "Si pudiera volver atrás, te elegiría otra vez, sin pensarlo dos veces.",
+      "Te amo. <3"
     ],
-    firma: "Dulce",
+    firma: "Con todo mi corazón",
     foto: "fotos/carta.jpg"
   }
 };

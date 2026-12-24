@@ -44,8 +44,7 @@ button{font-family:inherit;cursor:pointer;color:#2a100c;border:0;background:tran
 .carta .panel{overflow:visible}
 .foto{margin:14px auto 8px;background:#fff;border:3px solid #5a2a18;padding:8px;position:relative;width:90%}
 .foto::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:19px;margin-left:-29px;background:rgba(238,110,110,.65)}
-.foto img{display:block;width:100%;max-height:34vh;object-fit:cover;object-position:50% 35%}
-.carta .foto img{max-height:none}
+.foto img{display:block;width:100%}
 .foto .vacia{padding:40px 10px;background:linear-gradient(#7fb8f0,#cfe8ff);font-family:"Rubik",system-ui,sans-serif;font-size:14px}
 .dialogo{position:absolute;left:12px;right:12px;bottom:18px;display:flex;gap:12px;align-items:flex-start;background:#fcf2de;border:3px solid #5a2a18;box-shadow:inset 0 0 0 3px #fff9ec,inset -5px -5px 0 #efd9b0,0 0 0 3px rgba(42,12,8,.55);padding:14px 16px 30px;font:400 15.5px/1.5 "Rubik",system-ui,sans-serif;cursor:pointer;min-height:118px}
 .dialogo .cara{width:68px;height:68px;image-rendering:pixelated;flex:none}
