@@ -261,7 +261,7 @@ const cercano = () => guardianes.findIndex(n => Math.hypot(n.x - J.x, (n.y - J.y
 const cercaBanca = () => flags > 5 && Math.hypot(J.x - 262, J.y - 320) < 34;
 function actuar() {
   if (verMapa) { verMapa = false; return; }
-  const f = farolCerca(); if (f >= 0) return encender(f);
+  if (usarActividad()) return;
   const i = cercano(); if (i >= 0) return hablar(i);
   if (cercaBanca()) finalizar();
 }
@@ -276,8 +276,8 @@ function libre(x, y) {
 let accionActual = "";
 function actualizar(dt) {
   if (fase === "jugar" || fase === "dialogo" || (fase === "panel" && flags < 6)) noche += (flags * .06 - noche) * Math.min(1, dt);
-  const acc = farolCerca() >= 0 ? "farol" : cercano() >= 0 ? "hablar" : cercaBanca() ? "banca" : "";
-  if (acc !== accionActual) { accionActual = acc; fondo("bAcc", acc === "farol" ? UI.farol[1] : UI.accion[acc]); $("bAcc").classList.toggle("listo", !!acc); }
+  const acc = accionActividad() || (cercano() >= 0 ? "hablar" : cercaBanca() ? "banca" : "");
+  if (acc !== accionActual) { accionActual = acc; fondo("bAcc", iconoActividad(acc) || UI.accion[acc]); $("bAcc").classList.toggle("listo", !!acc); }
   if (auto) {
     const dx = auto.x - J.x, dy = auto.y - J.y, d = Math.hypot(dx, dy), v = 52 * dt;
     if (d <= v) { J.x = auto.x; J.y = auto.y; J.paso = 0; const r = auto.r; auto = null; r(); }
@@ -285,7 +285,7 @@ function actualizar(dt) {
     return;
   }
   if (fase !== "jugar" && fase !== "libre") { J.paso = 0; return; }
-  actualizarActividad();
+  actualizarActividad(dt);
   let x = joy.x + ((teclas.arrowright || teclas.d) ? 1 : 0) - ((teclas.arrowleft || teclas.a) ? 1 : 0);
   let y = joy.y + ((teclas.arrowdown || teclas.s) ? 1 : 0) - ((teclas.arrowup || teclas.w) ? 1 : 0);
   const m = Math.hypot(x, y);
