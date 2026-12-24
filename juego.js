@@ -5,8 +5,10 @@ const $ = id => document.getElementById(id), ui = $("ui"), hud = $("hud"), app =
 
 // ---------- personajes ----------
 const CE = H.ella || {}, CL = H.el || {};
-const ella = { pelo: CE.pelo || "#6b3421", largo: CE.largo !== false, ropa: CE.ropa || "#5c6b34", piel: CE.piel, inferior: CE.largo !== false ? "vestido" : "overol", fajin: "#a8323c", fem: true };
-const el = { pelo: CL.pelo || "#4a2616", largo: !!CL.largo, ropa: CL.ropa || "#5c6b34", piel: CL.piel, bigote: !!CL.bigote, inferior: "overol", fajin: "#b0502e" };
+const ella = { pelo: CE.pelo || "#2a2029", corte: CE.corte, largo: !CE.corte && CE.largo !== false, lentes: CE.lentes, camisa: CE.camisa, flores: CE.flores, ropa: CE.ropa || "#4a6a9a", piel: CE.piel, botas: "#d8d4e0", inferior: "pantalon", fem: true };
+const el = { pelo: CL.pelo || "#34221e", corte: CL.corte, corto: true, lentes: CL.lentes, camisa: CL.camisa || "#34323f", playera: true, ropa: CL.ropa || "#4a5878", piel: CL.piel, botas: "#d8d4e0", inferior: "pantalon" };
+// quién juega y quién espera en el mirador
+const juegaEl = H.juega === "el", yo = juegaEl ? el : ella, otro = juegaEl ? ella : el, miNombre = (juegaEl ? CL : CE).nombre || "Tú";
 const guardianes = [
   { nombre: "Don Beto, el pescador", x: 232, y: 1564, bandera: [304, 1602], lugar: "el muelle", o: { piel: "#e8a078", pelo: "#ece8e0", corto: true, sombrero: "#e8b858", cinta: "#a8703a", bigoteBlanco: true, camisa: "#f4f0e8", rayas: "#3a62b0", inferior: "short", ropa: "#c8a878", tirantes: "#8a2c20", panoleta: "#c8323c", botas: "#a8643c", farol: "der" },
     antes: ["¡Buenas tardes! Soy Don Beto. Alguien me pidió que cuidara un recuerdo para ti.", "Cinco faroles, cinco recuerdos. Cuando los junten todos, el faro te mostrará el camino."], despues: "Sube por el camino hasta la plaza. ¡Y salúdame a Doña Lupita!" },
@@ -17,7 +19,7 @@ const guardianes = [
   { nombre: "Nina, la soñadora", x: 342, y: 976, bandera: [320, 972], lugar: "la laguna", o: { piel: "#f4b890", pelo: "#c8481e", corto: true, trenzas: true, sombrero: "#e0a848", cinta: "#c8242c", impermeable: "#f4b820", inferior: "short", ropa: "#2a6a78", botas: "#c8242c", pecas: true, ojos: "#3a6a3a", farol: "izq", fem: true },
     antes: ["¡Shh! Las luciérnagas me estaban contando un secreto.", "Dicen que hay alguien que sonríe distinto cuando piensa en ti."], despues: "La Abuela Sol te espera en el jardín de faroles, más arriba." },
   { nombre: "Abuela Sol", x: 300, y: 712, bandera: [258, 746], lugar: "el jardín de faroles", o: { piel: "#f2b894", pelo: "#dcdce8", corto: true, trenza: true, camisa: "#2a3a6a", sueter: true, chal: "#a8323c", inferior: "falda", ropa: "#2a6a5a", botas: "#7a3a20", ojos: "#3a5aa8", farol: "izq", fem: true },
-    antes: ["Te estaba esperando, mi niña. Este es el último farol.", "Cuando lo recibas, no tengas prisa. El mirador sabe esperar."], despues: "Mira hacia el faro..." }
+    antes: [`Te estaba esperando, ${juegaEl ? "mi niño" : "mi niña"}. Este es el último farol.`, "Cuando lo recibas, no tengas prisa. El mirador sabe esperar."], despues: "Mira hacia el faro..." }
 ];
 
 // ---------- mundo ----------
@@ -114,7 +116,7 @@ function portada() {
       saltarCamara(); return cerrar();
     }
     reiniciar(false); saltarCamara(); fundido();
-    dialogo(CE.nombre || "Tú", ["Qué atardecer tan bonito... ¿Cómo llegué a esta isla?", "Hay una nota en mi bolsillo: «Junta los cinco recuerdos y sube al mirador. Te espero.»", "El pescador del muelle parece estar esperando a alguien."], cerrar, ella);
+    dialogo(miNombre, ["Qué atardecer tan bonito... ¿Cómo llegué a esta isla?", "Hay una nota en mi bolsillo: «Junta los cinco recuerdos y sube al mirador. Te espero.»", "El pescador del muelle parece estar esperando a alguien."], cerrar, yo);
   };
   if (s && (s.flags || s.fin)) hijos.push(boton("Continuar", () => empezar(true)), boton("Empezar de nuevo", () => empezar(false), "btn n"));
   else hijos.push(boton("Comenzar", () => empezar(false)));
@@ -142,7 +144,7 @@ async function encenderFaro() {
   faroOn = true; jingle();
   await espera(3400); if (id !== escena) return;
   fundido(); fijo = null; saltarCamara(); noche = .3; pareja = { x: 214, y: 310, dir: "arriba" };
-  dialogo(CE.nombre || "Tú", ["¡El faro se encendió! La escalera al mirador ya está abierta.", "Alguien me espera allá arriba..."], cerrar, ella);
+  dialogo(miNombre, ["¡El faro se encendió! La escalera al mirador ya está abierta.", "Alguien me espera allá arriba..."], cerrar, yo);
 }
 const caminarA = (x, y) => new Promise(r => { auto = { x, y, r }; });
 
@@ -184,7 +186,7 @@ function sobre() {
 function carta() {
   fase = "panel"; refrescar();
   const C = H.carta;
-  const v = panel([...C.parrafos.map(x => nodo("p", "", x)), nodo("p", "firma", C.firma), foto(C.foto), boton("Continuar", finalizar)], "velo carta", retrato(el));
+  const v = panel([...C.parrafos.map(x => nodo("p", "", x)), nodo("p", "firma", C.firma), foto(C.foto), boton("Continuar", finalizar)], "velo carta", retrato(otro));
   v.scrollTop = 0;
 }
 function finalizar() {
@@ -375,8 +377,8 @@ function dibujar() {
   if (flags > 5) mete(300, () => { poner(sManta, 310, 362, .7); for (let i = 0; i < 5; i++) { const f = (t * .7 + i * .37) % 1; if (f < .5) { const x = 286 + (i * 29) % 56, y = 304 + (i * 41) % 52, s = f < .25 ? 3 : 1; R(g, "#fff4a0", x - s, y, s * 2 + 1, 1); R(g, "#fff4a0", x, y - s, 1, s * 2 + 1); } } });
   if (sentados) mete(304, () => poner(sSentados, 262, 304, .7));
   if (abrazo) mete(abrazo.y, () => poner(sAbrazo, abrazo.x, abrazo.y, lucesMirador * .8));
-  if (pareja) mete(pareja.y, () => poner(sprite(el, pareja.dir), pareja.x, pareja.y, .4));
-  if (J.visible) mete(J.y, () => { if (noche > .01 || J.y > 0) { E(g, "rgba(40,8,40,.3)", J.x, J.y - 1, 11, 3.5); } poner(sprite(ella, J.dir, J.paso), J.x, J.y, luzPropia ? .8 : .25); });
+  if (pareja) mete(pareja.y, () => poner(sprite(otro, pareja.dir), pareja.x, pareja.y, .4));
+  if (J.visible) mete(J.y, () => { if (noche > .01 || J.y > 0) { E(g, "rgba(40,8,40,.3)", J.x, J.y - 1, 11, 3.5); } poner(sprite(yo, J.dir, J.paso), J.x, J.y, luzPropia ? .8 : .25); });
   lista.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
   if (burbuja) poner(burbuja.s, burbuja.x, burbuja.y + Math.sin(t * 4) * 2);
 
