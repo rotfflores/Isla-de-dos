@@ -10,7 +10,7 @@ window.HISTORIA = {
   // Quién camina por la isla: "el" o "ella". La otra persona espera en el mirador y firma la carta.
   juega: "el",
   ella: { nombre: "Dulce", pelo: "#5c3c36", corte: "hombros", lentes: false, kawaii: true, mono: true, camisa: "#b6d6f2", flores: "#6c9ccc", ropa: "#4a6a9a", piel: "#fcc8a4" },
-  el:   { nombre: "Eric", pelo: "#4c342e", corte: "fleco", kawaii: true, cuello: true, camisa: "#ccb898", ropa: "#48525f", piel: "#fcc8a4", retrato: "fotos/eric.png" },
+  el:   { nombre: "Eric", pelo: "#4c342e", corte: "caballero", kawaii: true, cuello: true, camisa: "#ccb898", ropa: "#48525f", piel: "#fcc8a4", retrato: "fotos/eric.png" },
 
   // Los 5 recuerdos, en el orden en que se visitan. "fecha" es la línea chica debajo del título.
   recuerdos: [
