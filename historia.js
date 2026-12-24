@@ -2,46 +2,47 @@
 //  NUESTRA HISTORIA  —  edita SOLO este archivo
 //  Abre este archivo con el Bloc de notas, cambia los textos
 //  entre comillas, guarda y recarga la página.
+//  Lo que ves aquí es un EJEMPLO para mostrar el juego.
 // ============================================================
 window.HISTORIA = {
   titulo: "Isla de Dos",
   subtitulo: "Un juego hecho para ti",
 
-  // Quién juega (la persona que recibe el regalo)
-  ella: { nombre: "Mi amor", pelo: "#6b3421", largo: true,  ropa: "#4f6b3a" },
-  // Quién la espera en el mirador (tú)
-  el:   { nombre: "Yo",      pelo: "#3a2218", largo: false, ropa: "#3f5a46" },
+  // Quién camina por la isla: "ella" o "el". La otra persona espera en el mirador y firma la carta.
+  juega: "ella",
+  ella: { nombre: "Sofía", pelo: "#5c3c36", corte: "hombros", lentes: false, kawaii: true, mono: true, camisa: "#b6d6f2", flores: "#6c9ccc", ropa: "#4a6a9a", piel: "#fcc8a4" },
+  el:   { nombre: "Mateo", pelo: "#4c342e", corte: "caballero", kawaii: true, cuello: true, camisa: "#ccb898", ropa: "#48525f", piel: "#fcc8a4" },
 
-  // Los 5 recuerdos, en el orden en que se visitan.
+  // Los 5 recuerdos, en el orden en que se visitan. "fecha" es la línea chica debajo del título.
   // foto: copia tus fotos a la carpeta "fotos" con estos mismos nombres.
   recuerdos: [
-    { titulo: "El día que nos conocimos", fecha: "Escribe la fecha",
-      texto: "Cuenta aquí cómo se conocieron: dónde estaban, qué pensaste al verla y qué fue lo primero que se dijeron.",
+    { titulo: "El día que nos conocimos", fecha: "Una tarde de lluvia",
+      texto: "Nos tocó escondernos de la lluvia bajo el mismo paraguas. Me preguntaste la hora, aunque traías reloj. Desde ese día busco pretextos para quedarme.",
       foto: "fotos/1.jpg" },
-    { titulo: "Nuestra primera cita", fecha: "Escribe la fecha",
-      texto: "Cuenta a dónde fueron, qué comieron, qué salió mal y por qué aun así fue perfecta.",
+    { titulo: "Nuestra primera cita", fecha: "Un domingo en el parque",
+      texto: "Mi helado acabó en el pasto a los cinco minutos y me diste la mitad del tuyo sin pensarlo. Todavía no sabes cuánto me gustó ese detalle.",
       foto: "fotos/2.jpg" },
-    { titulo: "El primer viaje", fecha: "Escribe la fecha",
-      texto: "Cuenta ese viaje o salida que siempre recuerdan y la anécdota que todavía los hace reír.",
+    { titulo: "El primer viaje", fecha: "Aquel verano",
+      texto: "Nos equivocamos de camino y terminamos viendo el atardecer en una playa que no estaba en el plan. Fue lo mejor de todo el viaje.",
       foto: "fotos/3.jpg" },
-    { titulo: "Cuando supe que te amaba", fecha: "Escribe la fecha",
-      texto: "Cuenta el momento exacto en que te diste cuenta. Los detalles pequeños son los que más emocionan.",
+    { titulo: "Cuando supe que te amaba", fecha: "Una noche sin nada especial",
+      texto: "Estábamos en una banca, sin hablar, viendo la luna. Apoyaste la cabeza en mi hombro y entendí que no quería estar en otro lado.",
       foto: "fotos/4.jpg" },
     { titulo: "Lo que viene", fecha: "Siempre",
-      texto: "Cuenta un sueño o un plan que quieras cumplir a su lado.",
+      texto: "Una casita con plantas que casi nunca vamos a regar, domingos de pan recién hecho y muchos viajes más. Todo eso, pero contigo.",
       foto: "fotos/5.jpg" }
   ],
 
   // La carta del final. Cada línea entre comillas es un párrafo.
   carta: {
-    para: "ti",
+    para: "Sofía",
     parrafos: [
-      "Mi amor, me cuesta poner en palabras todo lo que siento por ti, así que preferí construirte una isla entera.",
-      "Cada farol que encendiste es un pedacito de nosotros. Gracias por cada risa, cada abrazo y cada día compartido.",
-      "Si pudiera volver atrás, te elegiría otra vez, sin pensarlo dos veces.",
-      "Te amo. <3"
+      "Sofía, quería regalarte algo que no cupiera en una caja, así que te hice una isla. Cada farol que encendiste guarda un pedacito de lo que hemos vivido.",
+      "Me gusta que te rías antes de terminar de contar el chiste, que guardes los boletos de todos lados y que me robes la cobija como si nada.",
+      "Gracias por los días buenos y por quedarte en los difíciles. Contigo hasta hacer fila se vuelve un plan.",
+      "Quiero seguir juntando recuerdos contigo, muchos más de los que caben en cinco faroles. Te quiero muchísimo."
     ],
-    firma: "Con todo mi corazón",
+    firma: "Mateo",
     foto: "fotos/carta.jpg"
   }
 };

@@ -6,6 +6,8 @@ CONTROLES:    flechas o WASD para caminar, Espacio o E para hablar.
 
 PERSONALIZAR: abre historia.js con el Bloc de notas y cambia nombres,
               recuerdos y la carta.
+PERSONAJES:   en historia.js (pelo, ropa, corte "hombros" o "caballero", lentes).
+ACTIVIDADES:  sus diálogos y lugares están en actividades.js.
 FOTOS:        cópialas en la carpeta "fotos" con estos nombres:
               1.jpg  2.jpg  3.jpg  4.jpg  5.jpg  carta.jpg
 
