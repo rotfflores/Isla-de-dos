@@ -18,19 +18,19 @@ window.HISTORIA = {
   recuerdos: [
     { titulo: "El día que nos conocimos", fecha: "Una tarde de lluvia",
       texto: "Nos tocó escondernos de la lluvia bajo el mismo paraguas. Me preguntaste la hora, aunque traías reloj. Desde ese día busco pretextos para quedarme.",
-      foto: "fotos/1.jpg" },
-    { titulo: "Nuestra primera cita", fecha: "Un domingo en el parque",
-      texto: "Mi helado acabó en el pasto a los cinco minutos y me diste la mitad del tuyo sin pensarlo. Todavía no sabes cuánto me gustó ese detalle.",
-      foto: "fotos/2.jpg" },
+      foto: "fotos/1.jpg?v=2" },
+    { titulo: "Nuestra primera cita", fecha: "Un domingo de paseo",
+      texto: "Mi helado acabó en el suelo a los cinco minutos y me diste la mitad del tuyo sin pensarlo. Todavía no sabes cuánto me gustó ese detalle.",
+      foto: "fotos/2.jpg?v=2" },
     { titulo: "El primer viaje", fecha: "Aquel verano",
       texto: "Nos equivocamos de camino y terminamos viendo el atardecer en una playa que no estaba en el plan. Fue lo mejor de todo el viaje.",
-      foto: "fotos/3.jpg" },
+      foto: "fotos/3.jpg?v=2" },
     { titulo: "Cuando supe que te amaba", fecha: "Una noche sin nada especial",
-      texto: "Estábamos en una banca, sin hablar, viendo la luna. Apoyaste la cabeza en mi hombro y entendí que no quería estar en otro lado.",
-      foto: "fotos/4.jpg" },
+      texto: "Estábamos en una banca, sin hablar, viendo las luces de la ciudad. Apoyaste la cabeza en mi hombro y entendí que no quería estar en otro lado.",
+      foto: "fotos/4.jpg?v=2" },
     { titulo: "Lo que viene", fecha: "Siempre",
       texto: "Una casita con plantas que casi nunca vamos a regar, domingos de pan recién hecho y muchos viajes más. Todo eso, pero contigo.",
-      foto: "fotos/5.jpg" }
+      foto: "fotos/5.jpg?v=2" }
   ],
 
   // La carta del final. Cada línea entre comillas es un párrafo.
@@ -43,6 +43,6 @@ window.HISTORIA = {
       "Quiero seguir juntando recuerdos contigo, muchos más de los que caben en cinco faroles. Te quiero muchísimo."
     ],
     firma: "Mateo",
-    foto: "fotos/carta.jpg"
+    foto: "fotos/carta.jpg?v=2"
   }
 };
