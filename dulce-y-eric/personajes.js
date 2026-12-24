@@ -57,9 +57,9 @@ function figura(o, dir = "abajo", paso = 0, opc = {}) {
   // ---- brazo de atrás (vista lateral)
   const an = lado ? 7 : 10;
   // ---- torso
-  if (hombre) pieza(g, camisa, M(lado ? [[-4, 32], [3, 32], [5, 35], [5, 50], [-5, 50], [-6, 35]] : [[-8, 32], [8, 32], [11, 34], [10, 50], [-10, 50], [-11, 34]]));
+  if (hombre) pieza(g, camisa, M(lado ? [[-1, 32], [4, 32], [6, 35], [6, 50], [-3, 50], [-4, 42], [-3, 35]] : [[-4, 32], [4, 32], [8, 34], [10, 36], [9, 50], [-9, 50], [-10, 36], [-8, 34]]));
   else pieza(g, camisa, M([[-an + 3, 32], [an - 3, 32], [an, 35], [an - 1, 44], [an - 2, 50], [-an + 2, 50], [-an + 1, 44], [-an, 35]]));
-  r(camisaS, hombre && lado ? 3 : an - 3, 36, 2, 12);
+  r(camisaS, hombre && lado ? 4 : an - 3, 36, 2, 12);
   if (o.rayas) for (const y of [35, 39, 43, 47]) r(o.rayas, -an + 1, y, an * 2 - 2, 2);
   if (o.sueter) { for (let x = -an + 2; x < an - 2; x += 3) { r("#e8ecf8", x, 42, 1, 1); r("#e8ecf8", x + 1, 43, 1, 1); r("#e8ecf8", x, 44, 1, 1); } r("#e8ecf8", -an + 2, 39, an * 2 - 4, 1); }
   if (o.flores) for (const [x, y] of [[-7, 36], [4, 38], [-3, 42], [5, 44], [-7, 47], [1, 48], [-1, 37]]) { r(o.flores, x, y, 2, 2); r(claro(o.flores, .5), x, y, 1, 1); }
@@ -69,8 +69,8 @@ function figura(o, dir = "abajo", paso = 0, opc = {}) {
     r("#fffaf0", lado ? -1 : -4, 33, 2, 2); r("#fffaf0", lado ? 4 : 2, 33, 2, 2);
   }
   if (o.cuello) {
-    r(mangaTono(camisa), lado ? -5 : -9, 48, lado ? 10 : 18, 2);
-    if (!atras) { if (lado) { r("#fbfaff", 0, 32, 4, 2); r("#c8c4d8", 0, 34, 4, 1); } else { r("#fbfaff", -4, 32, 3, 2); r("#fbfaff", 1, 32, 3, 2); r("#fbfaff", -3, 34, 2, 1); r("#fbfaff", 1, 34, 2, 1); r(camisaS, -1, 35, 2, 1); r(pielS, -1, 32, 2, 2); } }
+    r(mangaTono(camisa), lado ? -3 : -9, 48, lado ? 9 : 18, 2);
+    if (!atras) { if (lado) { r("#fbfaff", 1, 32, 4, 1); r("#c8c4d8", 2, 33, 3, 1); } else { r("#fbfaff", -4, 32, 3, 2); r("#fbfaff", 1, 32, 3, 2); r("#fbfaff", -3, 34, 2, 1); r("#fbfaff", 1, 34, 2, 1); r(camisaS, -1, 35, 2, 1); r(pielS, -1, 32, 2, 2); } }
     else pieza(g, "#fbfaff", M([[-5, 31], [5, 31], [5, 33], [-5, 33]]), "#8c86a8");
   }
   if (o.mono && !atras) { const d = lado ? 3 : 0, c = "#5f86bc"; r(c, d - 3, 35, 3, 2); r(c, d + 1, 35, 3, 2); r("#e4f0fc", d - 2, 35, 1, 1); r("#e4f0fc", d + 2, 35, 1, 1); r(c, d, 36, 1, 2); r(c, d - 1, 38, 1, 5); r(c, d + 1, 38, 1, 5); }
@@ -119,7 +119,7 @@ function figura(o, dir = "abajo", paso = 0, opc = {}) {
   const brazo = (s, dx) => {       // s: -1 izquierda, 1 derecha
     const m = pts => M(s < 0 ? pts : esp(pts));
     const y0 = corta ? 39 : o.cuello ? 45 : 43;
-    pieza(g, manga, m([[-11, 34], [-7, 33], [-7, y0], [-12 - dx, y0], [-13, 37]]));
+    pieza(g, manga, m(hombre ? [[-10, 35], [-7, 34], [-7, y0], [-12 - dx, y0], [-12, 38]] : [[-11, 34], [-7, 33], [-7, y0], [-12 - dx, y0], [-13, 37]]));
     if (o.mono) { pieza(g, manga, m([[-12, 34], [-7, 32], [-7, 39], [-14, 39], [-14, 36]])); r(claro(manga, .4), s < 0 ? -12 : 10, 34, 2, 1); }
     if (o.flores) r(o.flores, s < 0 ? -11 : 9, 36, 2, 2);
     if (o.rayas) for (const y of [36, 40]) P(g, o.rayas, m([[-12, y], [-7, y], [-7, y + 2], [-12, y + 2]]));
@@ -131,7 +131,7 @@ function figura(o, dir = "abajo", paso = 0, opc = {}) {
   if (lado) {
     const d = paso === 1 ? 3 : paso === 2 ? -3 : 0;
     const y0 = corta ? 39 : o.cuello ? 46 : 44;
-    pieza(g, manga, M([[-3, 34], [3, 34], [3 + d / 2, y0], [-3 + d / 2, y0]]));
+    pieza(g, manga, M(hombre ? [[-1, 36], [3, 36], [3 + d / 2, y0], [-2 + d / 2, y0]] : [[-3, 34], [3, 34], [3 + d / 2, y0], [-3 + d / 2, y0]]));
     pieza(g, mangaS, M([[-3 + d / 2, y0 - 1], [3 + d / 2, y0 - 1], [3 + d / 2, y0 + 1], [-3 + d / 2, y0 + 1]]));
     pieza(g, piel, M([[-2 + d / 2, y0 + 1], [2 + d / 2, y0 + 1], [2 + d, 49], [-2 + d, 49]])); bola(g, piel, X + d, 50 + bob, 2.2);
   } else {
@@ -343,7 +343,7 @@ function spriteAbrazo(el, ella) {
   g.save(); g.beginPath(); g.rect(32, 6, 36, 31); g.clip(); ponerElla(); g.restore();   // su cara queda junto a la de él
   const manga = el.camisa || "#f8ecd4", piel = el.piel || "#f4b48c", piel2 = ella.piel || "#f4b48c", manga2 = ella.camisa || "#f8ecd4";
   if (el.corte === "caballero") {
-    pieza(g, manga, [[31, 36], [35, 37], [38, 44], [45, 45], [45, 49], [34, 49], [31, 44]]); P(g, manga, [[29, 36], [33, 36], [33, 44], [29, 44]]);
+    pieza(g, manga, [[31, 39], [34, 40], [37, 45], [45, 45], [45, 49], [34, 49], [31, 45]]); P(g, manga, [[29, 39], [32, 39], [32, 45], [29, 45]]);
     pieza(g, sombra(manga, .18), [[43, 45], [45, 45], [45, 49], [43, 49]]); bola(g, piel, 48, 47, 2.4);
   } else {
   // brazo de ella: sube hasta el pecho de él
