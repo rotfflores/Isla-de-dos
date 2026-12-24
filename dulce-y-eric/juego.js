@@ -5,8 +5,8 @@ const $ = id => document.getElementById(id), ui = $("ui"), hud = $("hud"), app =
 
 // ---------- personajes ----------
 const CE = H.ella || {}, CL = H.el || {};
-const ella = { pelo: CE.pelo || "#2a2029", corte: CE.corte, largo: !CE.corte && CE.largo !== false, lentes: CE.lentes, camisa: CE.camisa, flores: CE.flores, ropa: CE.ropa || "#4a6a9a", piel: CE.piel, botas: "#d8d4e0", inferior: "pantalon", fem: true };
-const el = { pelo: CL.pelo || "#34221e", corte: CL.corte, corto: true, lentes: CL.lentes, camisa: CL.camisa || "#34323f", playera: true, ropa: CL.ropa || "#4a5878", piel: CL.piel, botas: "#d8d4e0", inferior: "pantalon" };
+const ella = { pelo: CE.pelo || "#2a2029", corte: CE.corte, largo: !CE.corte && CE.largo !== false, lentes: CE.lentes, kawaii: CE.kawaii, mono: CE.mono, retrato: CE.retrato, camisa: CE.camisa, flores: CE.flores, ropa: CE.ropa || "#4a6a9a", piel: CE.piel, botas: "#d8d4e0", inferior: "pantalon", fem: true };
+const el = { pelo: CL.pelo || "#34221e", corte: CL.corte, corto: true, lentes: CL.lentes, kawaii: CL.kawaii, cuello: CL.cuello, retrato: CL.retrato, camisa: CL.camisa || "#34323f", playera: !CL.cuello, ropa: CL.ropa || "#4a5878", piel: CL.piel, botas: "#d8d4e0", inferior: "pantalon" };
 // quién juega y quién espera en el mirador
 const juegaEl = H.juega === "el", yo = juegaEl ? el : ella, otro = juegaEl ? ella : el, miNombre = (juegaEl ? CL : CE).nombre || "Tú";
 const guardianes = [
